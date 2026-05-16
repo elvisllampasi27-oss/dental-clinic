@@ -1,0 +1,24 @@
+# Node modules
+node_modules/
+*/node_modules/
+
+# Variables de entorno
+.env
+*/.env
+
+# Build de React
+frontend/dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Docker volumes (datos de MySQL)
+mysql_data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/

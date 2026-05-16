@@ -1,0 +1,2516 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clínica Salud Integral</title>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        background-color: #f8fafc;
+        color: #0f172a;
+        transition:
+          background-color 0.4s ease,
+          color 0.4s ease;
+      }
+
+      body.dark-mode {
+        background-color: #020617;
+        color: #e2e8f0;
+      }
+
+      .loader {
+        position: fixed;
+        inset: 0;
+        background: #0f172a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition:
+          opacity 0.6s ease,
+          visibility 0.6s ease;
+      }
+
+      .loader.oculto {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .loader-logo {
+        color: #ffffff;
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        position: relative;
+      }
+
+      .loader-logo span {
+        color: #67e8f9;
+      }
+
+      .loader-logo::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -12px;
+        width: 100%;
+        height: 4px;
+        border-radius: 20px;
+        background: linear-gradient(90deg, #2563eb, #67e8f9);
+        animation: cargar 1s infinite alternate;
+      }
+
+      @keyframes cargar {
+        from {
+          transform: scaleX(0.25);
+          transform-origin: left;
+        }
+        to {
+          transform: scaleX(1);
+          transform-origin: left;
+        }
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(35px);
+        transition: all 0.8s ease;
+      }
+
+      .reveal.activo {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .btn-dark-mode {
+        position: fixed;
+        right: 22px;
+        bottom: 92px;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        z-index: 1000;
+        background: rgba(15, 23, 42, 0.85);
+        color: #ffffff;
+        font-size: 21px;
+        box-shadow: 0 14px 30px rgba(15, 23, 42, 0.25);
+        backdrop-filter: blur(12px);
+      }
+
+      .whatsapp-float {
+        position: fixed;
+        right: 22px;
+        bottom: 25px;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: #22c55e;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: 28px;
+        font-weight: 800;
+        z-index: 1000;
+        box-shadow: 0 16px 35px rgba(34, 197, 94, 0.35);
+        animation: pulso 1.8s infinite;
+      }
+
+      @keyframes pulso {
+        0% {
+          box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45);
+        }
+        70% {
+          box-shadow: 0 0 0 16px rgba(34, 197, 94, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+        }
+      }
+
+      .navbar-fixed-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+      }
+
+      .header {
+        width: 100%;
+        min-height: 720px;
+        background-image: url("images/imagen4.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.75);
+        z-index: 1;
+      }
+
+      .navbar {
+        position: relative;
+        z-index: 3;
+        width: 92%;
+        max-width: 1220px;
+        margin: 28px auto 0;
+        padding: 16px 26px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.34),
+          rgba(255, 255, 255, 0.16)
+        );
+        backdrop-filter: blur(28px) saturate(180%);
+        -webkit-backdrop-filter: blur(28px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        border-radius: 60px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #2563eb, #14b8a6);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+        font-weight: bold;
+        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+      }
+
+      .logo-text h1 {
+        font-size: 21px;
+        color: #ffffff;
+        line-height: 1;
+      }
+      .logo-text h1 span {
+        color: #67e8f9;
+        text-shadow: 0 0 14px rgba(103, 232, 249, 0.85);
+      }
+      .logo-text p {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.82);
+        margin-top: 3px;
+      }
+
+      #menu-toggle {
+        display: none;
+      }
+      .menu-icon {
+        display: none;
+        font-size: 30px;
+        color: #ffffff;
+        cursor: pointer;
+      }
+
+      .menu {
+        display: flex;
+        align-items: center;
+        gap: 34px;
+        list-style: none;
+      }
+      .menu a {
+        text-decoration: none;
+        color: #000000;
+        font-size: 15px;
+        font-weight: 600;
+        transition: color 0.3s ease;
+      }
+      .menu a:hover {
+        color: #2563eb;
+      }
+
+      .btn-cita {
+        background: linear-gradient(135deg, #2563eb, #0ea5e9);
+        color: #ffffff !important;
+        padding: 12px 24px;
+        border-radius: 30px;
+        box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
+      }
+
+      .hero {
+        position: relative;
+        z-index: 2;
+        width: 92%;
+        max-width: 1220px;
+        margin: 0 auto;
+        padding-top: 130px;
+        padding-bottom: 130px;
+        color: #ffffff;
+      }
+
+      .hero-tag {
+        display: inline-block;
+        color: #7dd3fc;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+
+      .hero h2 {
+        max-width: 580px;
+        font-size: 58px;
+        line-height: 1.08;
+        font-weight: 800;
+        margin-bottom: 22px;
+      }
+      .hero h2 span {
+        display: block;
+        color: #60a5fa;
+      }
+      .hero p {
+        max-width: 520px;
+        font-size: 18px;
+        line-height: 1.7;
+        color: #f1f5f9;
+        margin-bottom: 34px;
+      }
+
+      .btn-servicios {
+        position: relative;
+        z-index: 5;
+        display: inline-block;
+        text-decoration: none;
+        background: linear-gradient(135deg, #2563eb, #0ea5e9);
+        color: #ffffff;
+        padding: 15px 34px;
+        border-radius: 14px;
+        font-size: 16px;
+        font-weight: 700;
+        box-shadow: 0 14px 30px rgba(37, 99, 235, 0.35);
+      }
+
+      .estadisticas {
+        position: relative;
+        z-index: 4;
+        width: 88%;
+        max-width: 1120px;
+        margin: -60px auto 0;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+      }
+
+      .card {
+        min-height: 125px;
+        padding: 26px 18px;
+        text-align: center;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.34),
+          rgba(255, 255, 255, 0.13)
+        );
+        backdrop-filter: blur(26px) saturate(180%);
+        -webkit-backdrop-filter: blur(26px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        border-radius: 22px;
+      }
+      .card:hover {
+        transform: translateY(-10px);
+        transition: all 0.9s ease;
+      }
+      .card h3 {
+        font-size: 34px;
+        color: #1d4ed8;
+        margin-bottom: 8px;
+      }
+      .card:nth-child(2) h3,
+      .card:nth-child(4) h3 {
+        color: #14b8a6;
+      }
+      .card p {
+        font-size: 16px;
+        color: #000000;
+        font-weight: 600;
+      }
+
+      @media (max-width: 992px) {
+        .menu {
+          gap: 20px;
+        }
+        .hero h2 {
+          font-size: 48px;
+        }
+        .estadisticas {
+          grid-template-columns: repeat(2, 1fr);
+          margin-top: -50px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .header {
+          min-height: auto;
+        }
+        .navbar {
+          width: 92%;
+          border-radius: 28px;
+          padding: 15px 20px;
+        }
+        .menu-icon {
+          display: block;
+        }
+        .menu {
+          position: absolute;
+          top: 82px;
+          left: 0;
+          width: 100%;
+          display: none;
+          flex-direction: column;
+          gap: 20px;
+          padding: 25px 0;
+          background: rgba(255, 255, 255, 0.9);
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+          border-radius: 28px;
+          box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
+        }
+        #menu-toggle:checked ~ .menu {
+          display: flex;
+        }
+        .hero {
+          padding-top: 95px;
+          padding-bottom: 120px;
+          text-align: left;
+        }
+        .hero h2 {
+          font-size: 40px;
+        }
+        .hero p {
+          font-size: 16px;
+        }
+        .estadisticas {
+          grid-template-columns: 1fr;
+          margin-top: -55px;
+        }
+      }
+
+      .servicios {
+        width: 100%;
+        padding: 120px 8% 100px;
+        background: #ffffff;
+      }
+      .servicios-titulo {
+        text-align: center;
+        margin-bottom: 70px;
+      }
+      .servicios-titulo h2 {
+        font-size: 42px;
+        color: #0f172a;
+        margin-bottom: 16px;
+      }
+      .servicios-titulo p {
+        max-width: 700px;
+        margin: auto;
+        color: #64748b;
+        font-size: 17px;
+        line-height: 1.7;
+      }
+
+      .servicios-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 28px;
+      }
+
+      .servicio-card {
+        padding: 30px 24px;
+        border-radius: 24px;
+        text-align: center;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.8),
+          rgba(255, 255, 255, 0.45)
+        );
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 0 15px 40px rgba(15, 23, 42, 0.08);
+        transition: all 0.5s ease;
+      }
+      .servicio-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .servicio-imagen {
+        width: 110px;
+        height: 110px;
+        margin: 0 auto 22px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 5px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 10px 25px rgba(37, 99, 235, 0.18);
+      }
+      .servicio-imagen img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .servicio-card h3 {
+        font-size: 24px;
+        margin-bottom: 14px;
+        color: #0f172a;
+      }
+      .servicio-card p {
+        color: #64748b;
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      @media (max-width: 992px) {
+        .servicios-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 768px) {
+        .servicios {
+          padding: 90px 5% 70px;
+        }
+        .servicios-titulo h2 {
+          font-size: 34px;
+        }
+        .servicios-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .porque-elegirnos {
+        width: 100%;
+        padding: 110px 8%;
+        background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      }
+
+      .porque-card {
+        max-width: 1220px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        overflow: hidden;
+        border-radius: 34px;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 25px 60px rgba(15, 23, 42, 0.2);
+      }
+
+      .porque-texto {
+        padding: 55px;
+      }
+      .porque-texto h2 {
+        font-size: 40px;
+        color: #0f172a;
+        margin-bottom: 18px;
+      }
+      .porque-texto > p {
+        color: #475569;
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 30px;
+      }
+
+      .beneficios {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+      .beneficio-item {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      .beneficio-item span {
+        min-width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(37, 99, 235, 0.12);
+        color: #2563eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+      }
+      .beneficio-item h3 {
+        font-size: 18px;
+        color: #0f172a;
+        margin-bottom: 5px;
+      }
+      .beneficio-item p {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .porque-imagen {
+        height: 100%;
+        min-height: 420px;
+      }
+      .porque-imagen img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .doctores {
+        padding: 110px 8% 100px;
+        background: #f8fafc;
+      }
+      .doctores-titulo {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .doctores-titulo h2 {
+        font-size: 42px;
+        color: #0f172a;
+        margin-bottom: 14px;
+      }
+      .doctores-titulo p {
+        max-width: 680px;
+        margin: auto;
+        color: #64748b;
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .doctores-grid {
+        max-width: 1220px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+      }
+
+      .doctor-card {
+        overflow: hidden;
+        border-radius: 26px;
+        background: #ffffff;
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.1);
+        transition: all 0.5s ease;
+      }
+      .doctor-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .doctor-img {
+        height: 270px;
+        overflow: hidden;
+      }
+      .doctor-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .doctor-info {
+        background: linear-gradient(135deg, #2563eb, #0ea5e9);
+        color: #ffffff;
+        padding: 18px;
+        text-align: center;
+      }
+      .doctor-info h3 {
+        font-size: 20px;
+        margin-bottom: 6px;
+      }
+      .doctor-info span {
+        font-size: 13px;
+        opacity: 0.95;
+      }
+
+      .doctor-horario {
+        padding: 22px 24px 26px;
+      }
+      .doctor-horario p {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        color: #475569;
+        font-size: 14px;
+        padding: 8px 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .doctor-horario p:last-child {
+        border-bottom: none;
+      }
+
+      @media (max-width: 992px) {
+        .porque-card {
+          grid-template-columns: 1fr;
+        }
+        .doctores-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .porque-elegirnos,
+        .doctores {
+          padding: 80px 5%;
+        }
+        .porque-texto {
+          padding: 35px 25px;
+        }
+        .porque-texto h2,
+        .doctores-titulo h2 {
+          font-size: 34px;
+        }
+        .doctores-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .testimonios {
+        padding: 100px 8%;
+        background: linear-gradient(135deg, #1d4ed8, #2563eb, #0ea5e9);
+      }
+      .testimonios-titulo {
+        text-align: center;
+        margin-bottom: 55px;
+        color: #ffffff;
+      }
+      .testimonios-titulo h2 {
+        font-size: 40px;
+        margin-bottom: 14px;
+      }
+      .testimonios-titulo p {
+        max-width: 650px;
+        margin: auto;
+        font-size: 16px;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      .testimonios-grid {
+        max-width: 1220px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+
+      .testimonio-card {
+        padding: 28px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+        transition: all 0.5s ease;
+      }
+      .testimonio-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .testimonio-persona {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .testimonio-persona img {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #bfdbfe;
+      }
+      .testimonio-persona h3 {
+        font-size: 17px;
+        color: #0f172a;
+        margin-bottom: 4px;
+      }
+      .testimonio-persona span {
+        color: #f59e0b;
+        font-size: 13px;
+        letter-spacing: 1px;
+      }
+      .testimonio-card p {
+        color: #475569;
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      @media (max-width: 992px) {
+        .testimonios-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 768px) {
+        .testimonios {
+          padding: 80px 5%;
+        }
+        .testimonios-titulo h2 {
+          font-size: 34px;
+        }
+        .testimonios-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .reserva-cita {
+        padding: 110px 8%;
+        background: #ffffff;
+      }
+
+      .reserva-contenedor {
+        max-width: 1220px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 50px;
+        align-items: start;
+      }
+
+      .reserva-info > span {
+        display: inline-block;
+        color: #2563eb;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .reserva-info h2 {
+        font-size: 42px;
+        color: #0f172a;
+        margin-bottom: 18px;
+      }
+      .reserva-info > p {
+        color: #64748b;
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 30px;
+      }
+
+      .horarios-card,
+      .urgencia-card,
+      .form-cita {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.9),
+          rgba(255, 255, 255, 0.6)
+        );
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(226, 232, 240, 0.9);
+        border-radius: 26px;
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      }
+
+      .horarios-card,
+      .urgencia-card {
+        padding: 28px;
+        margin-bottom: 24px;
+      }
+      .horarios-card h3,
+      .urgencia-card h3,
+      .form-cita h3 {
+        font-size: 22px;
+        color: #0f172a;
+        margin-bottom: 20px;
+      }
+
+      .horario-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .horario-item:last-child {
+        border-bottom: none;
+      }
+      .horario-item p {
+        color: #64748b;
+      }
+      .horario-item strong {
+        color: #1d4ed8;
+      }
+
+      .urgencia-card p {
+        color: #64748b;
+        line-height: 1.7;
+        margin-bottom: 18px;
+      }
+      .urgencia-card a {
+        display: inline-block;
+        text-decoration: none;
+        color: #2563eb;
+        font-weight: 800;
+        font-size: 18px;
+      }
+
+      .form-cita {
+        padding: 34px;
+      }
+      .form-grupo {
+        margin-bottom: 20px;
+      }
+      .form-doble {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .form-grupo label {
+        display: block;
+        color: #334155;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .form-grupo input,
+      .form-grupo select,
+      .form-grupo textarea {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #cbd5e1;
+        border-radius: 14px;
+        outline: none;
+        color: #0f172a;
+        font-size: 15px;
+        background: rgba(255, 255, 255, 0.9);
+        transition: all 0.3s ease;
+      }
+      .form-grupo input:focus,
+      .form-grupo select:focus,
+      .form-grupo textarea:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+      }
+      .form-grupo textarea {
+        min-height: 130px;
+        resize: vertical;
+      }
+
+      .form-cita-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      @media (max-width: 600px) {
+        .form-cita-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .btn-enviar-cita {
+        width: 100%;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(135deg, #2563eb, #0ea5e9);
+        color: #ffffff;
+        padding: 16px;
+        border-radius: 16px;
+        font-size: 16px;
+        font-weight: 800;
+        box-shadow: 0 14px 30px rgba(37, 99, 235, 0.28);
+        transition: all 0.4s ease;
+      }
+      .btn-enviar-cita:hover {
+        transform: translateY(-3px);
+      }
+      .btn-enviar-cita:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      @media (max-width: 992px) {
+        .reserva-contenedor {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 768px) {
+        .reserva-cita {
+          padding: 80px 5%;
+        }
+        .reserva-info h2 {
+          font-size: 34px;
+        }
+        .form-doble {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .filiales {
+        padding: 110px 8%;
+        background: #ffffff;
+      }
+      .filiales-titulo {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .filiales-titulo h2 {
+        font-size: 42px;
+        color: #0f172a;
+        margin-bottom: 14px;
+      }
+      .filiales-titulo p {
+        max-width: 680px;
+        margin: auto;
+        color: #64748b;
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .filiales-grid {
+        max-width: 1220px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+
+      .filial-card {
+        overflow: hidden;
+        border-radius: 28px;
+        background: #ffffff;
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      }
+      .filial-mapa {
+        width: 100%;
+        height: 320px;
+      }
+      .filial-mapa iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+      .filial-info {
+        padding: 28px;
+      }
+      .filial-info h3 {
+        font-size: 24px;
+        color: #0f172a;
+        margin-bottom: 12px;
+      }
+      .filial-info p {
+        color: #64748b;
+        line-height: 1.7;
+        margin-bottom: 20px;
+      }
+      .filial-info a {
+        display: inline-block;
+        text-decoration: none;
+        background: linear-gradient(135deg, #2563eb, #0ea5e9);
+        color: #ffffff;
+        padding: 12px 24px;
+        border-radius: 14px;
+        font-weight: 700;
+      }
+
+      .footer {
+        background: #0f172a;
+        color: #ffffff;
+        padding: 80px 8% 30px;
+      }
+      .footer-grid {
+        max-width: 1220px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 40px;
+        padding-bottom: 40px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .footer h3 {
+        font-size: 28px;
+        margin-bottom: 18px;
+      }
+      .footer h4 {
+        font-size: 18px;
+        margin-bottom: 18px;
+      }
+      .footer p,
+      .footer li {
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.8;
+        font-size: 15px;
+      }
+      .footer ul {
+        list-style: none;
+      }
+      .footer-copy {
+        text-align: center;
+        padding-top: 26px;
+      }
+
+      @media (max-width: 992px) {
+        .filiales-grid,
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 768px) {
+        .filiales,
+        .footer {
+          padding: 80px 5%;
+        }
+        .filiales-titulo h2 {
+          font-size: 34px;
+        }
+        .filiales-grid,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .antes-despues {
+        padding: 110px 8%;
+        background: #ffffff;
+      }
+      .antes-despues-titulo {
+        text-align: center;
+        margin-bottom: 55px;
+      }
+      .antes-despues-titulo h2 {
+        font-size: 42px;
+        color: #0f172a;
+        margin-bottom: 14px;
+      }
+      .antes-despues-titulo p {
+        max-width: 680px;
+        margin: auto;
+        color: #64748b;
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .comparador {
+        max-width: 900px;
+        height: 460px;
+        margin: auto;
+        position: relative;
+        overflow: hidden;
+        border-radius: 32px;
+        box-shadow: 0 25px 60px rgba(15, 23, 42, 0.16);
+      }
+
+      .comparador-img {
+        position: absolute;
+        inset: 0;
+      }
+      .comparador-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .comparador-img span {
+        position: absolute;
+        top: 22px;
+        padding: 10px 18px;
+        border-radius: 30px;
+        background: rgba(15, 23, 42, 0.75);
+        color: #ffffff;
+        font-weight: 800;
+        backdrop-filter: blur(10px);
+      }
+      .comparador-antes span {
+        left: 22px;
+      }
+      .comparador-despues {
+        width: 50%;
+        overflow: hidden;
+      }
+      .comparador-despues span {
+        right: 22px;
+      }
+
+      #sliderComparador {
+        position: absolute;
+        left: 0;
+        bottom: 24px;
+        width: 100%;
+        cursor: pointer;
+        accent-color: #2563eb;
+      }
+
+      body.dark-mode .servicios,
+      body.dark-mode .antes-despues,
+      body.dark-mode .reserva-cita,
+      body.dark-mode .filiales {
+        background: #020617;
+      }
+
+      body.dark-mode .doctores {
+        background: #0f172a;
+      }
+
+      body.dark-mode .servicios-titulo h2,
+      body.dark-mode .antes-despues-titulo h2,
+      body.dark-mode .reserva-info h2,
+      body.dark-mode .filiales-titulo h2,
+      body.dark-mode .doctores-titulo h2 {
+        color: #ffffff;
+      }
+
+      body.dark-mode .servicio-card,
+      body.dark-mode .horarios-card,
+      body.dark-mode .urgencia-card,
+      body.dark-mode .form-cita,
+      body.dark-mode .filial-card,
+      body.dark-mode .doctor-card {
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      body.dark-mode .servicio-card h3,
+      body.dark-mode .doctor-horario p,
+      body.dark-mode .filial-info h3,
+      body.dark-mode .form-grupo label,
+      body.dark-mode .horarios-card h3,
+      body.dark-mode .urgencia-card h3 {
+        color: #ffffff;
+      }
+
+      @media (max-width: 768px) {
+        .antes-despues {
+          padding: 80px 5%;
+        }
+        .antes-despues-titulo h2 {
+          font-size: 34px;
+        }
+        .comparador {
+          height: 320px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .logo-icon {
+          width: 38px;
+          height: 38px;
+          font-size: 22px;
+        }
+        .logo-text h1 {
+          font-size: 18px;
+        }
+        .logo-text p {
+          display: none;
+        }
+        .hero h2 {
+          font-size: 34px;
+        }
+        .hero-tag {
+          font-size: 13px;
+        }
+        .btn-servicios {
+          width: 100%;
+          text-align: center;
+        }
+      }
+
+      /* ===== HORARIO SEMANAL ===== */
+      .horario-semanal {
+        padding: 110px 8% 100px;
+        background: #f8fafc;
+      }
+
+      .horario-semanal-titulo {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .horario-semanal-titulo h2 {
+        font-size: 42px;
+        color: #0f172a;
+        margin-bottom: 14px;
+      }
+
+      .horario-semanal-titulo p {
+        max-width: 680px;
+        margin: auto;
+        color: #64748b;
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .horario-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        margin-bottom: 28px;
+      }
+
+      .btn-semana {
+        padding: 10px 22px;
+        background: linear-gradient(135deg, #2563eb, #0ea5e9);
+        color: #fff;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 700;
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .btn-semana:hover {
+        transform: translateY(-2px);
+      }
+
+      .semana-label {
+        font-size: 17px;
+        font-weight: 700;
+        color: #0f172a;
+        min-width: 260px;
+        text-align: center;
+      }
+
+      .horario-wrap {
+        display: flex;
+        gap: 0;
+        background: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.09);
+        border: 1px solid #e2e8f0;
+        max-width: 1220px;
+        margin: 0 auto 28px;
+      }
+
+      .horario-horas {
+        width: 68px;
+        flex-shrink: 0;
+        border-right: 1px solid #e2e8f0;
+        padding-top: 48px;
+      }
+
+      .hora-label {
+        height: 60px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        font-size: 11px;
+        color: #94a3b8;
+        font-weight: 600;
+        padding-top: 4px;
+        border-top: 1px solid #f1f5f9;
+      }
+
+      .horario-dias-wrap {
+        flex: 1;
+        overflow-x: auto;
+        min-width: 0;
+      }
+
+      .horario-dias-header {
+        display: grid;
+        border-bottom: 2px solid #e2e8f0;
+        position: sticky;
+        top: 0;
+        background: #fff;
+        z-index: 2;
+      }
+
+      .dia-header {
+        padding: 12px 6px;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 700;
+        color: #374151;
+        border-right: 1px solid #f1f5f9;
+      }
+
+      .dia-header .dia-nombre {
+        text-transform: uppercase;
+        font-size: 11px;
+        color: #94a3b8;
+        letter-spacing: 1px;
+        margin-bottom: 4px;
+      }
+
+      .dia-header .dia-numero {
+        font-size: 22px;
+        font-weight: 800;
+        color: #0f172a;
+      }
+
+      .dia-header.hoy .dia-numero {
+        background: #2563eb;
+        color: #fff;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        font-size: 17px;
+      }
+
+      .horario-grid-body {
+        display: grid;
+        position: relative;
+      }
+
+      .celda-hora {
+        height: 60px;
+        border-bottom: 1px solid #f1f5f9;
+        border-right: 1px solid #f1f5f9;
+        position: relative;
+      }
+
+      .celda-hora:last-child {
+        border-right: none;
+      }
+
+      .bloque-cita {
+        position: absolute;
+        left: 3px;
+        right: 3px;
+        border-radius: 8px;
+        padding: 5px 8px;
+        font-size: 11px;
+        font-weight: 700;
+        overflow: hidden;
+        cursor: default;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        z-index: 1;
+        line-height: 1.4;
+        transition: transform 0.2s;
+      }
+
+      .bloque-cita:hover {
+        transform: scale(1.03);
+        z-index: 3;
+      }
+
+      .bloque-cita .bc-hora {
+        font-size: 10px;
+        opacity: 0.8;
+        margin-bottom: 2px;
+      }
+      .bloque-cita .bc-paciente {
+        font-size: 12px;
+      }
+      .bloque-cita .bc-motivo {
+        font-size: 10px;
+        opacity: 0.75;
+        margin-top: 1px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .horario-leyenda {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        justify-content: center;
+        max-width: 1220px;
+        margin: 0 auto;
+      }
+
+      .leyenda-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: #64748b;
+        font-weight: 600;
+      }
+
+      .leyenda-dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+      }
+
+      .sin-citas-semana {
+        grid-column: 1 / -1;
+        padding: 60px 20px;
+        text-align: center;
+        color: #94a3b8;
+        font-size: 15px;
+      }
+
+      body.dark-mode .horario-semanal {
+        background: #0f172a;
+      }
+      body.dark-mode .horario-semanal-titulo h2 {
+        color: #ffffff;
+      }
+      body.dark-mode .horario-wrap {
+        background: #1e293b;
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+      body.dark-mode .horario-horas {
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+      body.dark-mode .hora-label {
+        color: #64748b;
+        border-color: rgba(255, 255, 255, 0.05);
+      }
+      body.dark-mode .horario-dias-header {
+        background: #1e293b;
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+      body.dark-mode .dia-header {
+        color: #e2e8f0;
+        border-color: rgba(255, 255, 255, 0.05);
+      }
+      body.dark-mode .dia-header .dia-numero {
+        color: #f1f5f9;
+      }
+      body.dark-mode .celda-hora {
+        border-color: rgba(255, 255, 255, 0.04);
+      }
+      body.dark-mode .semana-label {
+        color: #f1f5f9;
+      }
+
+      @media (max-width: 768px) {
+        .horario-semanal {
+          padding: 80px 5%;
+        }
+        .horario-semanal-titulo h2 {
+          font-size: 32px;
+        }
+        .horario-nav {
+          flex-direction: column;
+          gap: 12px;
+        }
+        .btn-semana {
+          width: 100%;
+        }
+        .semana-label {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="loader">
+      <div class="loader-logo">Clínica<span>Care</span></div>
+    </div>
+
+    <button
+      class="btn-dark-mode"
+      id="btnDarkMode"
+      aria-label="Cambiar modo de color"
+    >
+      ☾
+    </button>
+    <a
+      class="whatsapp-float"
+      href="https://wa.me/51987654321"
+      target="_blank"
+      aria-label="Escribir por WhatsApp"
+      >☎</a
+    >
+
+    <header class="header" id="inicio">
+      <nav class="navbar-fixed-container">
+        <nav class="navbar">
+          <div class="logo">
+            <div class="logo-icon">+</div>
+            <div class="logo-text">
+              <h1>Clínica<span>Care</span></h1>
+              <p>Salud y bienestar familiar</p>
+            </div>
+          </div>
+
+          <input type="checkbox" id="menu-toggle" />
+          <label for="menu-toggle" class="menu-icon">☰</label>
+
+          <ul class="menu">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#doctores">Doctores</a></li>
+            <li><a href="#testimonios">Testimonios</a></li>
+            <li><a href="#reserva" class="btn-cita">Reservar cita</a></li>
+          </ul>
+        </nav>
+      </nav>
+
+      <section class="hero">
+        <span class="hero-tag">Clínica Care</span>
+        <h2>
+          Consulta y atención médica
+          <span>profesional</span>
+        </h2>
+        <p>
+          Brindamos servicios de salud confiables para ti y tu familia, con
+          médicos especializados, atención humana y tecnología moderna.
+        </p>
+        <a href="#" class="btn-servicios">Ver servicios</a>
+      </section>
+    </header>
+
+    <section class="estadisticas">
+      <div class="card">
+        <h3><span class="contador" data-numero="5000">0</span>+</h3>
+        <p>Pacientes atendidos</p>
+      </div>
+      <div class="card">
+        <h3><span class="contador" data-numero="15">0</span>+</h3>
+        <p>Médicos especialistas</p>
+      </div>
+      <div class="card">
+        <h3>24/7</h3>
+        <p>Atención de emergencia</p>
+      </div>
+      <div class="card">
+        <h3><span class="contador" data-numero="99">0</span>%</h3>
+        <p>Satisfacción del paciente</p>
+      </div>
+    </section>
+
+    <section class="servicios reveal" id="servicios">
+      <div class="servicios-titulo">
+        <h2>Servicios Destacados</h2>
+        <p>
+          Brindamos atención médica especializada con tecnología moderna y
+          profesionales altamente capacitados.
+        </p>
+      </div>
+      <div class="servicios-grid">
+        <div class="servicio-card">
+          <div class="servicio-imagen">
+            <img
+              src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=600&auto=format&fit=crop"
+              alt="Odontología"
+            />
+          </div>
+          <h3>Odontología</h3>
+          <p>Tratamientos modernos para el cuidado y estética dental.</p>
+        </div>
+        <div class="servicio-card">
+          <div class="servicio-imagen">
+            <img
+              src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=600&auto=format&fit=crop"
+              alt="Pediatría"
+            />
+          </div>
+          <h3>Pediatría</h3>
+          <p>Atención especializada para el bienestar y salud infantil.</p>
+        </div>
+        <div class="servicio-card">
+          <div class="servicio-imagen">
+            <img
+              src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?q=80&w=600&auto=format&fit=crop"
+              alt="Emergencias"
+            />
+          </div>
+          <h3>Emergencias</h3>
+          <p>Servicio de emergencia médica disponible las 24 horas.</p>
+        </div>
+        <div class="servicio-card">
+          <div class="servicio-imagen">
+            <img
+              src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?q=80&w=600&auto=format&fit=crop"
+              alt="Laboratorio"
+            />
+          </div>
+          <h3>Laboratorio</h3>
+          <p>Exámenes clínicos precisos con equipos de última generación.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="porque-elegirnos reveal">
+      <div class="porque-card">
+        <div class="porque-texto">
+          <h2>¿Por qué elegirnos?</h2>
+          <p>
+            Somos una clínica comprometida con la salud y bienestar de nuestros
+            pacientes. Combinamos tecnología moderna, atención personalizada y
+            profesionales especializados para ofrecer un servicio seguro y de
+            calidad.
+          </p>
+          <div class="beneficios">
+            <div class="beneficio-item">
+              <span>✓</span>
+              <div>
+                <h3>Tecnología moderna</h3>
+                <p>
+                  Equipos actuales para diagnósticos y tratamientos más
+                  precisos.
+                </p>
+              </div>
+            </div>
+            <div class="beneficio-item">
+              <span>✓</span>
+              <div>
+                <h3>Profesionales certificados</h3>
+                <p>
+                  Médicos especialistas con experiencia y vocación de servicio.
+                </p>
+              </div>
+            </div>
+            <div class="beneficio-item">
+              <span>✓</span>
+              <div>
+                <h3>Atención integral</h3>
+                <p>
+                  Cuidamos cada etapa de tu tratamiento con seguimiento
+                  personalizado.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="porque-imagen">
+          <img
+            src="images/porque-elegirnos.jpg"
+            alt="Atención médica profesional"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="doctores reveal" id="doctores">
+      <div class="doctores-titulo">
+        <h2>Equipo Médico Profesional</h2>
+        <p>
+          Contamos con especialistas preparados para brindarte una atención
+          segura, cercana y de calidad.
+        </p>
+      </div>
+      <div class="doctores-grid">
+        <div class="doctor-card">
+          <div class="doctor-img">
+            <img src="images/doctor1.jpg" alt="Doctora especialista" />
+          </div>
+          <div class="doctor-info">
+            <h3>Dra. Camila Torres</h3>
+            <span>Especialista en Odontología</span>
+          </div>
+          <div class="doctor-horario">
+            <p><strong>Lunes - Viernes</strong> <span>08:00 - 13:00</span></p>
+            <p><strong>Sábado</strong> <span>09:00 - 12:00</span></p>
+            <p><strong>Domingo</strong> <span>Libre</span></p>
+          </div>
+        </div>
+        <div class="doctor-card">
+          <div class="doctor-img">
+            <img src="images/doctor2.jpg" alt="Doctora pediatra" />
+          </div>
+          <div class="doctor-info">
+            <h3>Dra. Mariana Salas</h3>
+            <span>Especialista en Pediatría</span>
+          </div>
+          <div class="doctor-horario">
+            <p><strong>Lunes - Viernes</strong> <span>09:00 - 14:00</span></p>
+            <p><strong>Sábado</strong> <span>10:00 - 13:00</span></p>
+            <p><strong>Domingo</strong> <span>Libre</span></p>
+          </div>
+        </div>
+        <div class="doctor-card">
+          <div class="doctor-img">
+            <img src="images/doctor3.jpg" alt="Doctor especialista" />
+          </div>
+          <div class="doctor-info">
+            <h3>Dr. Andrés Ramírez</h3>
+            <span>Especialista en Medicina General</span>
+          </div>
+          <div class="doctor-horario">
+            <p><strong>Lunes - Viernes</strong> <span>08:00 - 16:00</span></p>
+            <p><strong>Sábado</strong> <span>09:00 - 12:00</span></p>
+            <p><strong>Domingo</strong> <span>Libre</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonios reveal" id="testimonios">
+      <div class="testimonios-titulo">
+        <h2>Lo que dicen nuestros pacientes</h2>
+        <p>
+          Testimonios de pacientes que confiaron en nuestra atención
+          odontológica.
+        </p>
+      </div>
+      <div class="testimonios-grid">
+        <div class="testimonio-card">
+          <div class="testimonio-persona">
+            <img src="images/paciente1.jpg" alt="Paciente satisfecho" />
+            <div>
+              <h3>Ruth Herrera</h3>
+              <span>★★★★★</span>
+            </div>
+          </div>
+          <p>
+            "La atención fue excelente. Me explicaron todo el tratamiento y me
+            sentí muy tranquila durante mi consulta."
+          </p>
+        </div>
+        <div class="testimonio-card">
+          <div class="testimonio-persona">
+            <img src="images/paciente2.jpg" alt="Paciente satisfecho" />
+            <div>
+              <h3>Luis Ramírez</h3>
+              <span>★★★★★</span>
+            </div>
+          </div>
+          <p>
+            "Mi tratamiento de ortodoncia va muy bien. El equipo es amable,
+            profesional y siempre responde mis dudas."
+          </p>
+        </div>
+        <div class="testimonio-card">
+          <div class="testimonio-persona">
+            <img src="images/paciente3.jpg" alt="Paciente satisfecho" />
+            <div>
+              <h3>María López</h3>
+              <span>★★★★★</span>
+            </div>
+          </div>
+          <p>
+            "Me realicé una limpieza dental y el servicio fue rápido, cuidadoso
+            y con resultados muy buenos."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="antes-despues reveal">
+      <div class="antes-despues-titulo">
+        <h2>Transformaciones de sonrisa</h2>
+        <p>
+          Resultados visuales de tratamientos odontológicos como blanqueamiento,
+          diseño de sonrisa y ortodoncia.
+        </p>
+      </div>
+      <div class="comparador">
+        <div class="comparador-img comparador-antes">
+          <img
+            src="images/antes-dental.jpg"
+            alt="Antes del tratamiento dental"
+          />
+          <span>Antes</span>
+        </div>
+        <div class="comparador-img comparador-despues" id="comparadorDespues">
+          <img
+            src="images/despues-dental.jpg"
+            alt="Después del tratamiento dental"
+          />
+          <span>Después</span>
+        </div>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value="50"
+          id="sliderComparador"
+        />
+      </div>
+    </section>
+
+    <section class="reserva-cita reveal" id="reserva">
+      <div class="reserva-contenedor">
+        <div class="reserva-info">
+          <span>Agenda tu evaluación dental</span>
+          <h2>Reserva tu cita odontológica</h2>
+          <p>
+            Programa una consulta con nuestros especialistas y recibe una
+            evaluación personalizada para cuidar tu sonrisa.
+          </p>
+
+          <div class="horarios-card">
+            <h3>Horario de atención</h3>
+            <div class="horario-item">
+              <p>Lunes - Viernes</p>
+              <strong>08:00 - 20:00</strong>
+            </div>
+            <div class="horario-item">
+              <p>Sábado</p>
+              <strong>09:00 - 17:00</strong>
+            </div>
+            <div class="horario-item">
+              <p>Domingo</p>
+              <strong>09:00 - 13:00</strong>
+            </div>
+          </div>
+
+          <div class="urgencia-card">
+            <h3>Urgencias dentales</h3>
+            <p>
+              Dolor intenso, inflamación, fractura dental o sangrado. Comunícate
+              con nosotros para una atención rápida.
+            </p>
+            <a href="tel:08123456788">📞 0812-3456-7888</a>
+          </div>
+        </div>
+
+        <form class="form-cita" id="formCita">
+          <h3>Completa tus datos</h3>
+
+          <div class="form-cita-grid">
+            <div class="form-grupo">
+              <label for="cita-nombre">Nombre completo *</label>
+              <input
+                type="text"
+                id="cita-nombre"
+                placeholder="Tu nombre completo"
+                required
+              />
+            </div>
+
+            <div class="form-grupo">
+              <label for="cita-telefono">Teléfono *</label>
+              <input
+                type="tel"
+                id="cita-telefono"
+                placeholder="987 654 321"
+                required
+              />
+            </div>
+
+            <div class="form-grupo">
+              <label for="cita-email">Correo electrónico</label>
+              <input
+                type="email"
+                id="cita-email"
+                placeholder="tuemail@correo.com"
+              />
+            </div>
+
+            <div class="form-grupo">
+              <label for="cita-fecha">Fecha preferida *</label>
+              <input type="date" id="cita-fecha" required />
+            </div>
+
+            <div class="form-grupo">
+              <label for="cita-hora">Hora preferida *</label>
+              <input
+                type="time"
+                id="cita-hora"
+                min="08:00"
+                max="19:00"
+                required
+              />
+            </div>
+
+            <div class="form-grupo" style="grid-column: 1 / -1">
+              <label for="cita-motivo">Motivo de consulta</label>
+              <textarea
+                id="cita-motivo"
+                placeholder="Ej. Dolor de muela, limpieza dental, ortodoncia..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div
+            id="cita-mensaje"
+            style="
+              display: none;
+              padding: 12px;
+              border-radius: 8px;
+              margin-bottom: 12px;
+              font-weight: 600;
+            "
+          ></div>
+
+          <button type="submit" class="btn-enviar-cita">
+            Enviar solicitud de cita
+          </button>
+        </form>
+
+        <script>
+          document
+            .getElementById("formCita")
+            .addEventListener("submit", async function (e) {
+              e.preventDefault();
+              const btn = this.querySelector("button[type=submit]");
+              const msg = document.getElementById("cita-mensaje");
+
+              btn.disabled = true;
+              btn.textContent = "Enviando...";
+              msg.style.display = "none";
+
+              try {
+                const res = await fetch(
+                  "http://localhost:4000/api/citas/publica",
+                  {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      nombre: document.getElementById("cita-nombre").value,
+                      telefono: document.getElementById("cita-telefono").value,
+                      email: document.getElementById("cita-email").value,
+                      fecha: document.getElementById("cita-fecha").value,
+                      hora: document.getElementById("cita-hora").value,
+                      motivo: document.getElementById("cita-motivo").value,
+                    }),
+                  },
+                );
+
+                const data = await res.json();
+
+                if (data.ok) {
+                  msg.style.display = "block";
+                  msg.style.background = "#f0fdf4";
+                  msg.style.color = "#166534";
+                  msg.textContent =
+                    "✅ ¡Cita solicitada! Te contactaremos para confirmar.";
+                  this.reset();
+                } else {
+                  throw new Error(data.message);
+                }
+              } catch (err) {
+                msg.style.display = "block";
+                msg.style.background = "#fef2f2";
+                msg.style.color = "#991b1b";
+                msg.textContent =
+                  "❌ Error: " + (err.message || "Intenta de nuevo");
+              } finally {
+                btn.disabled = false;
+                btn.textContent = "Enviar solicitud de cita";
+              }
+            });
+        </script>
+      </div>
+    </section>
+
+    <section class="horario-semanal reveal" id="horario">
+      <div class="horario-semanal-titulo">
+        <h2>Horario de atenciones semanal</h2>
+        <p>
+          Visualiza las citas programadas de la semana. Los bloques indican la
+          duración de cada atención odontológica.
+        </p>
+      </div>
+
+      <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px">
+        <!-- Navegación semana -->
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+          "
+        >
+          <button
+            id="horario-prev"
+            style="
+              padding: 8px 18px;
+              background: #2563eb;
+              color: #fff;
+              border: none;
+              border-radius: 8px;
+              cursor: pointer;
+              font-weight: 700;
+              font-size: 13px;
+            "
+          >
+            &#8592; Semana anterior
+          </button>
+          <span
+            id="horario-semana-label"
+            style="font-weight: 700; font-size: 15px; color: #0f172a"
+          ></span>
+          <button
+            id="horario-next"
+            style="
+              padding: 8px 18px;
+              background: #2563eb;
+              color: #fff;
+              border: none;
+              border-radius: 8px;
+              cursor: pointer;
+              font-weight: 700;
+              font-size: 13px;
+            "
+          >
+            Semana siguiente &#8594;
+          </button>
+        </div>
+
+        <!-- Grilla — se llena con JS -->
+        <div id="horario-semanal-grid"></div>
+
+        <!-- Leyenda -->
+        <div
+          style="display: flex; gap: 16px; margin-top: 14px; flex-wrap: wrap"
+        >
+          <div style="display: flex; align-items: center; gap: 6px">
+            <span
+              style="
+                width: 18px;
+                height: 14px;
+                background: #bfdbfe;
+                border-left: 4px solid #93c5fd;
+                border-radius: 4px;
+                display: inline-block;
+              "
+            ></span>
+            <span style="font-size: 12px; color: #64748b; font-weight: 600"
+              >Pendiente</span
+            >
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px">
+            <span
+              style="
+                width: 18px;
+                height: 14px;
+                background: #bbf7d0;
+                border-left: 4px solid #86efac;
+                border-radius: 4px;
+                display: inline-block;
+              "
+            ></span>
+            <span style="font-size: 12px; color: #64748b; font-weight: 600"
+              >Confirmada</span
+            >
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px">
+            <span
+              style="
+                width: 18px;
+                height: 14px;
+                background: #ddd6fe;
+                border-left: 4px solid #c4b5fd;
+                border-radius: 4px;
+                display: inline-block;
+              "
+            ></span>
+            <span style="font-size: 12px; color: #64748b; font-weight: 600"
+              >Completada</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="filiales reveal">
+      <div class="filiales-titulo">
+        <h2>Nuestras sedes odontológicas</h2>
+        <p>
+          Encuentra la sede más cercana y recibe atención odontológica
+          profesional.
+        </p>
+      </div>
+      <div class="filiales-grid">
+        <div class="filial-card">
+          <div class="filial-mapa">
+            <iframe
+              src="https://www.google.com/maps?q=-13.1588,-74.2236&z=15&output=embed"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="filial-info">
+            <h3>Sede Principal</h3>
+            <p>
+              Atención integral odontológica con especialistas y equipos
+              modernos.
+            </p>
+            <a href="https://maps.app.goo.gl/iBQ74UatYiHNbcbq9" target="_blank"
+              >Ver ubicación</a
+            >
+          </div>
+        </div>
+        <div class="filial-card">
+          <div class="filial-mapa">
+            <iframe
+              src="https://www.google.com/maps?q=-13.1631,-74.2249&z=15&output=embed"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="filial-info">
+            <h3>Sede Odontológica Norte</h3>
+            <p>
+              Especialistas en ortodoncia, estética dental y atención
+              preventiva.
+            </p>
+            <a href="https://maps.app.goo.gl/9gnj2wadKnvt9BHi9" target="_blank"
+              >Ver ubicación</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <h3>ClínicaCare</h3>
+          <p>
+            Especialistas en salud dental, estética y bienestar para toda la
+            familia.
+          </p>
+        </div>
+        <div>
+          <h4>Servicios</h4>
+          <ul>
+            <li>Ortodoncia</li>
+            <li>Implantes dentales</li>
+            <li>Blanqueamiento</li>
+            <li>Limpieza dental</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Enlaces rápidos</h4>
+          <ul>
+            <li>Inicio</li>
+            <li>Servicios</li>
+            <li>Doctores</li>
+            <li>Contacto</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul>
+            <li>Ayacucho, Perú</li>
+            <li>(066) 123 456</li>
+            <li>contacto@clinicacare.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <p>© 2026 ClínicaCare. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <script>
+      const loader = document.querySelector(".loader");
+      window.addEventListener("load", () => {
+        setTimeout(() => loader.classList.add("oculto"), 600);
+      });
+
+      const elementosReveal = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entradas) => {
+          entradas.forEach((entrada) => {
+            if (entrada.isIntersecting) entrada.target.classList.add("activo");
+          });
+        },
+        { threshold: 0.16 },
+      );
+      elementosReveal.forEach((elemento) => observer.observe(elemento));
+
+      const contadores = document.querySelectorAll(".contador");
+      let contadorActivo = false;
+
+      function animarContadores() {
+        if (contadorActivo) return;
+        contadorActivo = true;
+        contadores.forEach((contador) => {
+          const objetivo = Number(contador.dataset.numero);
+          let actual = 0;
+          const incremento = Math.max(1, Math.floor(objetivo / 80));
+          const intervalo = setInterval(() => {
+            actual += incremento;
+            if (actual >= objetivo) {
+              contador.textContent = objetivo.toLocaleString("es-PE");
+              clearInterval(intervalo);
+            } else {
+              contador.textContent = actual.toLocaleString("es-PE");
+            }
+          }, 18);
+        });
+      }
+
+      const estadisticas = document.querySelector(".estadisticas");
+      const observerContador = new IntersectionObserver(
+        (entradas) => {
+          if (entradas[0].isIntersecting) animarContadores();
+        },
+        { threshold: 0.3 },
+      );
+      if (estadisticas) observerContador.observe(estadisticas);
+
+      const sliderComparador = document.getElementById("sliderComparador");
+      const comparadorDespues = document.getElementById("comparadorDespues");
+      if (sliderComparador && comparadorDespues) {
+        sliderComparador.addEventListener("input", () => {
+          comparadorDespues.style.width = sliderComparador.value + "%";
+        });
+      }
+
+      const btnDarkMode = document.getElementById("btnDarkMode");
+      btnDarkMode.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+        btnDarkMode.textContent = document.body.classList.contains("dark-mode")
+          ? "☀"
+          : "☾";
+      });
+
+      // ─── Horario semanal dinámico ───────────────────────────────────────────
+      const API = "http://localhost:4000";
+      const HORA_INICIO = 8;
+      const HORA_FIN = 20;
+      const CELDA_H = 60;
+      const DIAS_CORTO = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+
+      const estadoColorsH = {
+        pendiente: { bg: "#bfdbfe", color: "#1e40af", border: "#93c5fd" },
+        confirmada: { bg: "#bbf7d0", color: "#166534", border: "#86efac" },
+        completada: { bg: "#ddd6fe", color: "#5b21b6", border: "#c4b5fd" },
+      };
+
+      function getLunes(offset) {
+        offset = offset || 0;
+        const hoy = new Date();
+        const dow = hoy.getDay();
+        const diff = dow === 0 ? -6 : 1 - dow;
+        const lunes = new Date(hoy);
+        lunes.setDate(hoy.getDate() + diff + offset * 7);
+        lunes.setHours(0, 0, 0, 0);
+        return lunes;
+      }
+
+      function fechaStrH(d) {
+        return d.toISOString().split("T")[0];
+      }
+
+      function formatLabelH(lunes) {
+        const dom = new Date(lunes);
+        dom.setDate(lunes.getDate() + 6);
+        const opts = { day: "2-digit", month: "short" };
+        return (
+          lunes.toLocaleDateString("es-PE", opts) +
+          " — " +
+          dom.toLocaleDateString("es-PE", opts) +
+          " " +
+          dom.getFullYear()
+        );
+      }
+
+      let semanaOffsetH = 0;
+
+      async function renderHorario() {
+        const contenedor = document.getElementById("horario-semanal-grid");
+        if (!contenedor) return;
+
+        const lunes = getLunes(semanaOffsetH);
+        const dias = Array.from({ length: 7 }, function (_, i) {
+          const d = new Date(lunes);
+          d.setDate(lunes.getDate() + i);
+          return fechaStrH(d);
+        });
+        const hoy = fechaStrH(new Date());
+
+        const labelEl = document.getElementById("horario-semana-label");
+        if (labelEl) labelEl.textContent = formatLabelH(lunes);
+
+        contenedor.innerHTML =
+          '<div style="text-align:center;padding:20px;color:#94a3b8">Cargando...</div>';
+
+        try {
+          const res = await fetch(
+            API +
+              "/api/citas/publica/semana?fechaInicio=" +
+              dias[0] +
+              "&fechaFin=" +
+              dias[6],
+          );
+          const data = await res.json();
+          const citas = data.data || [];
+
+          const horas = Array.from(
+            { length: HORA_FIN - HORA_INICIO },
+            function (_, i) {
+              return HORA_INICIO + i;
+            },
+          );
+
+          contenedor.innerHTML = "";
+          contenedor.style.cssText =
+            "display:flex; overflow-x:auto; background:#fff; border-radius:12px; border:1px solid #e2e8f0; box-shadow:0 2px 8px rgba(0,0,0,0.06);";
+
+          // Columna horas
+          const horasCol = document.createElement("div");
+          horasCol.style.cssText =
+            "width:52px; flex-shrink:0; border-right:1px solid #e2e8f0;";
+          horasCol.innerHTML =
+            '<div style="height:52px;border-bottom:2px solid #e2e8f0;"></div>';
+          horas.forEach(function (h) {
+            const el = document.createElement("div");
+            el.style.cssText =
+              "height:" +
+              CELDA_H +
+              "px; display:flex; align-items:flex-start; justify-content:center; padding-top:4px; font-size:10px; color:#94a3b8; font-weight:600; border-top:1px solid #f1f5f9;";
+            el.textContent = String(h).padStart(2, "0") + ":00";
+            horasCol.appendChild(el);
+          });
+          contenedor.appendChild(horasCol);
+
+          // Columnas días
+          const diasWrap = document.createElement("div");
+          diasWrap.style.cssText =
+            "flex:1; display:grid; grid-template-columns:repeat(7,1fr); min-width:0;";
+          contenedor.appendChild(diasWrap);
+
+          dias.forEach(function (fecha, colIdx) {
+            const d = new Date(lunes);
+            d.setDate(lunes.getDate() + colIdx);
+            const esHoy = fecha === hoy;
+            const citasDia = citas.filter(function (c) {
+              return c.fecha && c.fecha.split("T")[0] === fecha;
+            });
+
+            const col = document.createElement("div");
+            col.style.cssText =
+              "border-right:1px solid #f1f5f9; min-width:110px;";
+
+            // Header día
+            const header = document.createElement("div");
+            header.style.cssText =
+              "height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; border-bottom:2px solid #e2e8f0; gap:2px; background:" +
+              (esHoy ? "#eff6ff" : "#f8fafc") +
+              ";";
+            const numStyle = esHoy
+              ? "font-size:16px;font-weight:800;color:#fff;background:#2563eb;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;"
+              : "font-size:18px;font-weight:800;color:#0f172a;";
+            header.innerHTML =
+              '<div style="font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;">' +
+              DIAS_CORTO[colIdx] +
+              "</div>" +
+              '<div style="' +
+              numStyle +
+              '">' +
+              d.getDate() +
+              "</div>";
+            col.appendChild(header);
+
+            // Cuerpo con celdas
+            const body = document.createElement("div");
+            body.style.cssText = "position:relative;";
+
+            horas.forEach(function (h) {
+              const celda = document.createElement("div");
+              celda.style.cssText =
+                "height:" +
+                CELDA_H +
+                "px; border-bottom:1px solid #f1f5f9; background:" +
+                (esHoy ? "rgba(37,99,235,0.02)" : "transparent") +
+                ";";
+              body.appendChild(celda);
+            });
+
+            // Bloques de citas
+            citasDia.forEach(function (cita) {
+              const parts = cita.hora.split(":").map(Number);
+              const ch = parts[0],
+                cm = parts[1] || 0;
+              const minCita = ch * 60 + cm;
+              const minInicio = HORA_INICIO * 60;
+              if (minCita < minInicio || minCita >= HORA_FIN * 60) return;
+
+              const topPx = ((minCita - minInicio) / 60) * CELDA_H;
+              const durH = cita.duracion || 1;
+              const altPx = durH * CELDA_H - 4;
+              const col2 =
+                estadoColorsH[cita.estado] || estadoColorsH.confirmada;
+
+              const bloque = document.createElement("div");
+              bloque.style.cssText =
+                "position:absolute; left:3px; right:3px; top:" +
+                topPx +
+                "px; height:" +
+                altPx +
+                "px;" +
+                "background:" +
+                col2.bg +
+                "; color:" +
+                col2.color +
+                "; border-left:4px solid " +
+                col2.border +
+                ";" +
+                "border-radius:7px; padding:4px 6px; overflow:hidden; cursor:default;" +
+                "box-shadow:0 2px 6px rgba(0,0,0,0.10); z-index:1;";
+              bloque.title =
+                (cita.paciente_nombre || "") +
+                " " +
+                (cita.paciente_apellido || "") +
+                " · " +
+                cita.hora +
+                " · " +
+                durH +
+                "h · " +
+                (cita.motivo || "");
+              bloque.innerHTML =
+                '<div style="font-size:9px;opacity:0.75;margin-bottom:2px;font-weight:600;">' +
+                cita.hora.slice(0, 5) +
+                " · " +
+                durH +
+                "h</div>" +
+                '<div style="font-size:11px;font-weight:700;line-height:1.3;">' +
+                (cita.paciente_nombre || "") +
+                " " +
+                (cita.paciente_apellido || "") +
+                "</div>" +
+                (durH >= 2
+                  ? '<div style="font-size:10px;opacity:0.7;margin-top:2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">' +
+                    (cita.motivo || "—") +
+                    "</div>"
+                  : "") +
+                (durH >= 2
+                  ? '<div style="font-size:10px;opacity:0.65;margin-top:1px;font-style:italic;">Dr/a. ' +
+                    (cita.dentista_nombre || "") +
+                    "</div>"
+                  : "");
+              body.appendChild(bloque);
+            });
+
+            col.appendChild(body);
+            diasWrap.appendChild(col);
+          });
+        } catch (e) {
+          contenedor.innerHTML =
+            '<div style="text-align:center;padding:40px;color:#94a3b8;">No se pudo cargar el horario</div>';
+        }
+      }
+
+      // Inicializar cuando carga la página
+      document.addEventListener("DOMContentLoaded", function () {
+        renderHorario();
+
+        const btnPrev = document.getElementById("horario-prev");
+        const btnNext = document.getElementById("horario-next");
+        if (btnPrev)
+          btnPrev.addEventListener("click", function () {
+            semanaOffsetH--;
+            renderHorario();
+          });
+        if (btnNext)
+          btnNext.addEventListener("click", function () {
+            semanaOffsetH++;
+            renderHorario();
+          });
+      });
+
+      // Actualizar cada 60 segundos automáticamente
+      setInterval(renderHorario, 60000);
+    </script>
+  </body>
+</html>

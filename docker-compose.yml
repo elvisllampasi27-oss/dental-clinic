@@ -1,0 +1,84 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: dental_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root1234
+      MYSQL_DATABASE: dental_clinic
+      MYSQL_USER: dental_user
+      MYSQL_PASSWORD: dental1234
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database:/docker-entrypoint-initdb.d
+    networks:
+      - dental_network
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "localhost",
+          "-u",
+          "dental_user",
+          "-pdental1234",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  backend:
+    build: ./backend
+    container_name: dental_backend
+    restart: always
+    ports:
+      - "4000:4000"
+    environment:
+      DB_HOST: mysql
+      DB_USER: dental_user
+      DB_PASSWORD: dental1234
+      DB_NAME: dental_clinic
+      JWT_SECRET: dental_secret_key_2024
+      PORT: 4000
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    networks:
+      - dental_network
+  frontend:
+    build: ./frontend
+    container_name: dental_frontend
+    restart: always
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - dental_network
+
+  landing:
+    image: nginx:alpine
+    container_name: dental_landing
+    restart: always
+    ports:
+      - "8080:80"
+    volumes:
+      - ./landing:/usr/share/nginx/html
+    networks:
+      - dental_network
+
+volumes:
+  mysql_data:
+
+networks:
+  dental_network:
+    driver: bridge

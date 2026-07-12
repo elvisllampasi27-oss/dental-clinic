@@ -27,9 +27,9 @@ pipeline {
         stage('Install Frontend Dependencies') {
             steps {
                 dir('frontend') {
+                    sh 'npm install -g npm@latest'
                     sh 'rm -rf node_modules package-lock.json'
                     sh 'npm cache clean --force'
-                    sh 'npm install'
                     sh 'npm install'
                 }
             }

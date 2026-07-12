@@ -51,7 +51,8 @@ pipeline {
                             -Dsonar.projectKey=dental-clinic-backend \
                             -Dsonar.sources=src \
                             -Dsonar.exclusions=node_modules/** \
-                            -Dsonar.nodejs.executable=\$NODE_PATH
+                            -Dsonar.nodejs.executable=\$NODE_PATH \
+                            -Dsonar.javascript.node.maxspace=1024
                         """
                     }
                 }
@@ -71,7 +72,8 @@ pipeline {
                             -Dsonar.exclusions=node_modules/**,dist/** \
                             -Dsonar.host.url=http://sonarqube:9000 \
                             -Dsonar.login=\$SONAR_TOKEN_FE \
-                            -Dsonar.nodejs.executable=\$NODE_PATH
+                            -Dsonar.nodejs.executable=\$NODE_PATH \
+                            -Dsonar.javascript.node.maxspace=1024
                         """
                     }
                 }

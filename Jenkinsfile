@@ -9,20 +9,77 @@ pipeline {
         SONAR_SCANNER_HOME = tool 'SonarScanner'
     }
 
-    stage('SonarQube Analysis - Frontend') {
-        steps {
-            dir('frontend') {
-                withCredentials([string(credentialsId: 'sonar-token-frontend', variable: 'SONAR_TOKEN_FE')]) {
-                    sh """
-                    NODE_PATH=\$(which node)
-                    ${SONAR_SCANNER_HOME}/bin/sonar-scanner \
-                        -Dsonar.projectKey=dental-clinic-frontend \
-                        -Dsonar.sources=src \
-                        -Dsonar.exclusions=node_modules/**,dist/** \
-                        -Dsonar.host.url=http://sonarqube:9000 \
-                        -Dsonar.login=\$SONAR_TOKEN_FE \
-                        -Dsonar.nodejs.executable=\$NODE_PATH
-                    """
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Install Backend Dependencies') {
+            steps {
+                dir('backend') {
+                    sh 'npm install'
+                }
+            }
+        }
+
+        stage('Install Frontend Dependencies') {
+            steps {
+                dir('frontend') {
+                    sh 'npm install'
+                }
+            }
+        }
+
+        stage('Lint Frontend') {
+            steps {
+                dir('frontend') {
+                    sh 'npm run lint || true'
+                }
+            }
+        }
+
+        stage('SonarQube Analysis - Backend') {
+            steps {
+                dir('backend') {
+                    withSonarQubeEnv('MySonarQubeServer') {
+                        sh """
+                          NODE_PATH=\$(which node)
+                          ${SONAR_SCANNER_HOME}/bin/sonar-scanner \
+                            -Dsonar.projectKey=dental-clinic-backend \
+                            -Dsonar.sources=src \
+                            -Dsonar.exclusions=node_modules/** \
+                            -Dsonar.nodejs.executable=\$NODE_PATH
+                        """
+                    }
+                }
+            }
+        }
+
+        stage('SonarQube Analysis - Frontend') {
+            steps {
+                dir('frontend') {
+                    withCredentials([string(credentialsId: 'sonar-token-frontend', variable: 'SONAR_TOKEN_FE')]) {
+                        sh """
+                          NODE_PATH=\$(which node)
+                          ${SONAR_SCANNER_HOME}/bin/sonar-scanner \
+                            -Dsonar.projectKey=dental-clinic-frontend \
+                            -Dsonar.sources=src \
+                            -Dsonar.exclusions=node_modules/**,dist/** \
+                            -Dsonar.host.url=http://sonarqube:9000 \
+                            -Dsonar.login=\$SONAR_TOKEN_FE \
+                            -Dsonar.nodejs.executable=\$NODE_PATH
+                        """
+                    }
+                }
+            }
+        }
+
+        stage('Build Frontend') {
+            steps {
+                dir('frontend') {
+                    sh 'npm run build'
                 }
             }
         }
@@ -33,7 +90,7 @@ pipeline {
             echo 'Pipeline finalizado - revisar resultados en SonarQube'
         }
         failure {
-            echo 'El pipeline falló - revisar logs de la etapa correspondiente'
+            echo 'El pipeline fallo - revisar logs de la etapa correspondiente'
         }
     }
 }

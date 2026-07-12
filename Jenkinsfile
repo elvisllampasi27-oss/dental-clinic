@@ -45,6 +45,7 @@ pipeline {
                 dir('backend') {
                     withSonarQubeEnv('MySonarQubeServer') {
                         sh """
+                          export NODE_OPTIONS=--dns-result-order=ipv4first
                           NODE_PATH=\$(which node)
                           ${SONAR_SCANNER_HOME}/bin/sonar-scanner \
                             -Dsonar.projectKey=dental-clinic-backend \
@@ -62,6 +63,7 @@ pipeline {
                 dir('frontend') {
                     withCredentials([string(credentialsId: 'sonar-token-frontend', variable: 'SONAR_TOKEN_FE')]) {
                         sh """
+                          export NODE_OPTIONS=--dns-result-order=ipv4first
                           NODE_PATH=\$(which node)
                           ${SONAR_SCANNER_HOME}/bin/sonar-scanner \
                             -Dsonar.projectKey=dental-clinic-frontend \

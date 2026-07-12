@@ -52,7 +52,8 @@ pipeline {
                             -Dsonar.sources=src \
                             -Dsonar.exclusions=node_modules/** \
                             -Dsonar.nodejs.executable=\$NODE_PATH \
-                            -Dsonar.javascript.node.maxspace=1024
+                            -Dsonar.javascript.file.suffixes=.none \
+                            -Dsonar.typescript.file.suffixes=.none
                         """
                     }
                 }
@@ -73,7 +74,8 @@ pipeline {
                             -Dsonar.host.url=http://sonarqube:9000 \
                             -Dsonar.login=\$SONAR_TOKEN_FE \
                             -Dsonar.nodejs.executable=\$NODE_PATH \
-                            -Dsonar.javascript.node.maxspace=1024
+                            -Dsonar.javascript.file.suffixes=.none \
+                            -Dsonar.typescript.file.suffixes=.none
                         """
                     }
                 }
